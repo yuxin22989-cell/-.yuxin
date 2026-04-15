@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&family=Inter:wght@300;400;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-bg: #FAF9F7;
+  --color-primary: #B8A8D9;
+  --color-deep: #3A3545;
+  --color-secondary: #D6CFE8;
+  --color-accent: #8F7AB8;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-deep font-sans overflow-x-hidden;
+    scroll-snap-type: y mandatory;
+    background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+  }
+
+  section {
+    scroll-snap-align: start;
+    min-height: 100vh;
+    @apply flex flex-col justify-center px-[10%] py-12;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-sm border border-primary/20 transition-all duration-300 shadow-sm;
+  }
+  
+  .glass-card:hover {
+    @apply border-primary/50 shadow-md;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
